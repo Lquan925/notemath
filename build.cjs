@@ -1,0 +1,5 @@
+﻿const fs=require('node:fs')
+const read=f=>fs.readFileSync(f,'utf8').replace(/^\uFEFF/,'')
+const css=read('style.css').replace('PatrickHand.ttf','data:font/ttf;base64,'+fs.readFileSync('PatrickHand.ttf').toString('base64'))
+const html=read('index.html').replace('<link rel="stylesheet" href="style.css">',()=>'<style>'+css+'</style>').replace(/<script src="([a-z]+\.js)"><\/script>/g,(_,f)=>'<script>'+read(f)+'</script>')
+fs.writeFileSync('InkBoard.html',html+'\n<!-- Patrick Hand\n'+read('OFL.txt')+'\n-->')

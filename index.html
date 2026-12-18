@@ -1,0 +1,47 @@
+﻿<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>InkBoard — Bảng viết</title>
+<link rel="stylesheet" href="style.css">
+<header>
+<button id="library" title="Thư viện bài giảng" disabled><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 5h18M3 12h18M3 19h18"/></svg><span>Thư viện</span></button>
+<div class="brand"><svg width="35" height="35" viewBox="0 0 36 36"><rect width="36" height="36" rx="11" fill="#6546ee"/><path d="M6 24 Q22 -2 20 11 C19 16 9 31 17 24 S25 14 24 20 Q23 25 30 20" fill="none" stroke="white" stroke-width="2.7" stroke-linecap="round"/></svg>InkBoard</div>
+<input id="name" aria-label="Tên bài giảng" maxlength="80" value="Hình học lớp 8"><button data-i="pencil" id="rename" title="Đổi tên"></button>
+<span id="saved"></span>
+<div class="spacer"></div>
+<button id="importBook" data-i="folder" class="outline" title="Mở bản sao .inkboard" disabled><span>Mở bài</span></button>
+<input id="bookFile" type="file" accept=".inkboard" hidden>
+<button id="show" data-i="play" class="outline" title="Trình chiếu"><span>Trình chiếu</span></button>
+<button id="export" data-i="download" class="primary" title="Xuất file"><span>Xuất file</span><i data-i="down"></i></button>
+</header>
+<div id="layout">
+<aside><div class="heading">Trang <span id="count"></span><div class="spacer"></div><button data-i="panel" id="collapse" title="Ẩn danh sách trang"></button></div>
+<div id="pages"></div>
+<button id="add" data-i="plus">Thêm trang</button>
+</aside>
+<main>
+<div class="bar"><button data-i="panel" title="Hiện danh sách trang" id="expand"></button><div id="tools"></div></div>
+<div id="area"><div id="sheet"><div id="box"><b></b></div></div></div>
+<footer>
+<button id="bg" data-i="grid" title="Đổi nền bảng"><span>Nền bảng</span><i data-i="down"></i></button>
+<button id="finger" title="Bật hoặc tắt viết bằng ngón tay">Viết tay</button><button id="clear" data-i="trash" title="Xóa nội dung trang"></button>
+<div class="spacer"></div>
+<button id="append" data-i="plus" title="Thêm trang vào cuối bảng"><span>Thêm trang</span></button><div class="spacer"></div>
+<div class="spacer"></div>
+<button id="minus" data-i="minus" title="Thu nhỏ"></button><button id="zoom" title="Vừa màn hình">100%</button><button id="plus" data-i="plus" title="Phóng to"></button><em></em><button id="fit" data-i="fit" title="Vừa màn hình"></button><button id="exit" data-i="exit" title="Thoát trình chiếu"></button>
+</footer></main></div>
+<div id="menu" hidden></div><div id="toast" hidden></div>
+<input type="file" accept="image/*" hidden id="file">
+<input type="color" hidden id="color">
+<dialog id="edit"><form method="dialog"><strong>Văn bản</strong><textarea rows="4" placeholder="Nhập nội dung…"></textarea><div><button value="cancel">Hủy</button><button value="ok" class="primary">Áp dụng</button></div></form></dialog>
+<div id="print"></div>
+<dialog id="shelf">
+<div class="libbar"><button id="back" data-i="left" title="Quay lại bảng"></button><strong>Thư viện bài giảng</strong>
+<input type="search" id="search" placeholder="Tìm bài, thư mục, dự án…" aria-label="Tìm bài giảng">
+<button id="newFolder" class="outline" data-i="plus">Thư mục</button>
+<button id="newBook" class="primary" data-i="plus">Bài mới</button></div>
+<div class="libbody"><section id="projects"></section>
+<section id="results"><div id="crumbs"></div><div id="cards"></div></section></div>
+</dialog>
+<script src="shapes.js"></script><script src="library.js"></script><script src="app.js"></script></html>
